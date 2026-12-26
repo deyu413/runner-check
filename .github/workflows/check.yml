@@ -1,0 +1,13 @@
+name: check
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers; uname -m; openssl version; which -a openssl python3 node
